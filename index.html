@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OP81 Hub — Oscar Piastri Fan Site</title>
+  <meta name="description" content="OP81 Hub: situs fandom Oscar Piastri (#81) dengan telemetri karier, race tracker, team radio, dan tes reaksi Lights Out." />
+  <meta name="theme-color" content="#0B0B0F" />
+
+  <!-- Favicon SVG inline: badge "81" Papaya Orange di atas Carbon Black -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23FF8000'%3E81%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="OP81 Hub — beranda">OP<span>81</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#home">Home</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#tracker">Race Tracker</a>
+        <a href="#radio">Team Radio</a>
+        <a href="#lights">Lights Out</a>
+        <a href="#vault">Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-number" aria-hidden="true">81</div>
+      <div class="hero-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container hero-content">
+        <p class="eyebrow">McLaren F1 Team · Car #81</p>
+        <h1>Cool Head.<br /><span class="accent">Fast Hands.</span></h1>
+        <p class="hero-desc">
+          Rumah para penggemar Oscar Piastri, pembalap Australia yang tenang di radio dan tajam di trek.
+          Pantau statistik, lacak balapan, dan uji refleksmu.
+        </p>
+        <div class="hero-cta">
+          <a href="#lights" class="btn btn-primary">Uji Refleksmu</a>
+          <a href="#tracker" class="btn btn-ghost">Lihat Race Tracker</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER TELEMETRY -->
+    <section class="section" id="telemetry">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 01</p>
+          <h2>Career Telemetry</h2>
+          <p class="section-sub">Angka-angka karier F1 Oscar. <em>Data terbaru 2026.</em></p>
+        </header>
+
+        <div class="stats-grid">
+          <article class="stat-card glass">
+            <span class="stat-label">Wins</span>
+            <span class="stat-value" data-target="9">0</span>
+          </article>
+          <article class="stat-card glass">
+            <span class="stat-label">Podiums</span>
+            <span class="stat-value" data-target="26">0</span>
+          </article>
+          <article class="stat-card glass">
+            <span class="stat-label">Pole Positions</span>
+            <span class="stat-value" data-target="8">0</span>
+          </article>
+          <article class="stat-card glass">
+            <span class="stat-label">Points</span>
+            <span class="stat-value" data-target="820" data-format="id">0</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RACE TRACKER -->
+    <section class="section section-alt" id="tracker">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 02</p>
+          <h2>Race Tracker</h2>
+          <p class="section-sub">Centang balapan yang sudah kamu tonton.</p>
+        </header>
+
+        <div class="tracker-toolbar">
+          <div class="filters" role="group" aria-label="Filter hasil balapan">
+            <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="wins" aria-pressed="false">Wins</button>
+            <button class="chip" data-filter="podiums" aria-pressed="false">Podiums</button>
+          </div>
+          <p class="watched-count" id="watchedCount" aria-live="polite"></p>
+        </div>
+
+        <ul class="race-list" id="raceList"></ul>
+      </div>
+    </section>
+
+    <!-- TEAM RADIO CHECK -->
+    <section class="section" id="radio">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 03</p>
+          <h2>Team Radio Check</h2>
+          <p class="section-sub">Gaya bicara Oscar yang singkat, tenang, dan tanpa drama.</p>
+        </header>
+
+        <div class="radio glass" id="radioBox">
+          <div class="radio-top">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="radio-title">TEAM RADIO · CAR 81</span>
+            <span class="radio-channel">CH 04</span>
+          </div>
+
+          <div class="waveform" id="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <blockquote class="radio-quote" id="radioQuote" aria-live="polite">
+            <p id="radioText">Tekan tombol untuk membuka saluran radio.</p>
+            <cite id="radioMeta">— Standby</cite>
+          </blockquote>
+
+          <div class="radio-actions">
+            <button class="btn btn-primary" id="radioBtn">Next Radio Quote</button>
+            <span class="radio-hint">Kutipan bergaya/parafrase, bukan transkrip resmi.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTS OUT REACTION TEST -->
+    <section class="section section-alt" id="lights">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 04</p>
+          <h2>Lights Out Reaction Test</h2>
+          <p class="section-sub">Lima lampu menyala, lalu padam acak. Klik secepat mungkin!</p>
+        </header>
+
+        <div class="game glass">
+          <div class="gantry" id="gantry" aria-hidden="true">
+            <div class="light-col"><span class="bulb"></span><span class="bulb"></span></div>
+            <div class="light-col"><span class="bulb"></span><span class="bulb"></span></div>
+            <div class="light-col"><span class="bulb"></span><span class="bulb"></span></div>
+            <div class="light-col"><span class="bulb"></span><span class="bulb"></span></div>
+            <div class="light-col"><span class="bulb"></span><span class="bulb"></span></div>
+          </div>
+
+          <div class="game-readout">
+            <p class="game-status" id="gameStatus" aria-live="assertive">Siap? Tekan Start.</p>
+            <p class="game-time" id="gameTime">— ms</p>
+          </div>
+
+          <button class="btn btn-primary game-btn" id="gameBtn">Start</button>
+
+          <div class="game-best">
+            <span>Best Score</span>
+            <strong id="bestScore">—</strong>
+            <button class="link-btn" id="resetBest" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOMENT & MEME VAULT -->
+    <section class="section" id="vault">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 05</p>
+          <h2>Moment &amp; Meme Vault</h2>
+          <p class="section-sub">Koleksi momen ikonik dan meme khas Oscar. Klik kartu untuk pratinjau.</p>
+        </header>
+
+        <div class="tracker-toolbar">
+          <div class="filters" id="vaultFilters" role="group" aria-label="Filter kategori momen">
+            <button class="chip is-active" data-vfilter="all" aria-pressed="true">All</button>
+            <button class="chip" data-vfilter="deadpan" aria-pressed="false">Deadpan</button>
+            <button class="chip" data-vfilter="wins" aria-pressed="false">Wins</button>
+            <button class="chip" data-vfilter="memes" aria-pressed="false">Memes</button>
+            <button class="chip" data-vfilter="fav" aria-pressed="false">♥ Favorit</button>
+          </div>
+          <div class="vault-tools">
+            <p class="watched-count" id="vaultCount" aria-live="polite"></p>
+            <button class="btn btn-ghost" id="vaultRandom" type="button">Acak Momen</button>
+          </div>
+        </div>
+
+        <ul class="vault-grid" id="vaultGrid"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>OP81 Hub</strong> — situs fandom tidak resmi. Tidak berafiliasi dengan McLaren, FIA, maupun Oscar Piastri.</p>
+    </div>
+  </footer>
+
+  <!-- VAULT MODAL -->
+  <div class="modal" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close id="modalClose" type="button" aria-label="Tutup pratinjau">✕</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-body">
+        <span class="badge" id="modalBadge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalCaption"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalFav" type="button" aria-pressed="false">♡ Favorit</button>
+          <button class="btn btn-ghost" id="modalCopy" type="button">Salin Caption</button>
+        </div>
+        <div class="modal-nav">
+          <button id="modalPrev" type="button">← Sebelumnya</button>
+          <span id="modalPos"></span>
+          <button id="modalNext" type="button">Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
